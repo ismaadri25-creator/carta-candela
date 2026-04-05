@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Candela ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+  overflow-x: hidden;
+}
+
+/* Intro */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff4d88, #ff99bb);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  z-index: 10;
+  text-align: center;
+}
+
+#intro h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+#intro p {
+  margin-bottom: 20px;
+}
+
+#intro button {
+  padding: 15px 35px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d88;
+  cursor: pointer;
+}
+
+/* Contenido */
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px;
+}
+
+.carta {
+  display: none;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.1);
+  line-height: 1.8;
+}
+
+/* Corazones */
+.heart {
+  position: fixed;
+  color: rgba(255, 0, 100, 0.3);
+  font-size: 20px;
+  animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* Título */
+h1 {
+  text-align: center;
+}
+
+/* Máquina de escribir */
+#texto {
+  white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h1>Candela ❤️</h1>
+  <p>Hay algo que quiero que veas…</p>
+  <button onclick="entrar()">Entrar 💌</button>
+</div>
+
+<audio id="musica" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b8b6d3f3c.mp3?filename=romantic-piano-ambient-112191.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Para Candela Olmos Pérez ❤️</h1>
+
+  <div id="carta" class="carta">
+    <p id="texto"></p>
+  </div>
+</div>
+
+<script>
+function entrar() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("carta").style.display = "block";
+  document.getElementById("musica").play();
+  escribirTexto();
+}
+
+// Texto completo
+const textoCompleto = `
+Candela…
+
+No sé ni por dónde empezar, porque lo que siento por ti no se puede explicar fácilmente con palabras. Pero aun así quiero intentarlo, porque lo que has provocado en mí en tan poco tiempo merece ser dicho.
+
+En muy, muy poco tiempo has conseguido hacerme sentir importante, elegido, especial. Has cambiado mi forma de ver muchas cosas y, sobre todo, has hecho que tenga claro que por ti estoy dispuesto a darlo todo, sin importar la distancia, ni los kilómetros, ni nada.
+
+Málaga y Murcia están lejos, sí… pero lo nuestro no se mide en distancia. Se mide en lo que sentimos. Y lo que siento por ti es real.
+
+Verte me hace sonreír de una forma que no puedo controlar. Me haces sentir bien, tranquilo, completo. Cuando estoy contigo, todo fluye de manera natural.
+
+No hay nadie como tú. Ninguna persona podría ocupar tu lugar en mi vida. No quiero a nadie más que no seas tú.
+
+Me encanta todo de ti: tu mirada, tu carita, tu forma de ser… y esa locura tuya que te hace única. Porque sí, estás loca… pero es justo eso lo que me enamora más de ti.
+
+Contigo soy yo mismo. Sin máscaras. Sin esfuerzo. Y eso no lo consigue cualquiera.
+
+Has conseguido quitarme inseguridades simplemente siendo tú conmigo.
+
+No sé si existen las almas gemelas… pero si existen, siento que tú eres la mía.
+
+Sé que la distancia a veces duele, y sé que tú lo llevas peor. Pero quiero que tengas claro que no estás sola. Estoy contigo en esto, en todo momento.
+
+Voy a hacer todo lo que esté en mi mano para que esto funcione. Siempre que pueda voy a ir a verte. Porque verte no es solo algo que quiero… es algo que necesito.
+
+He dicho “te quiero” muchas veces en mi vida sin sentirlo de verdad… pero contigo es diferente.
+
+Contigo sí lo siento.
+
+Te quiero mucho. Muchísimo.
+
+Y aunque llevemos poco tiempo, lo que siento es real, fuerte y sincero. Has llegado en un momento en el que has cambiado muchas cosas dentro de mí sin darte cuenta.
+
+Me haces sentir querido de verdad. Y eso vale más que cualquier otra cosa.
+
+Separarme de ti duele… pero también me hace valorar aún más lo que tenemos.
+
+Porque lo nuestro no depende solo de la cercanía física. Depende de lo que sentimos. Y lo que sentimos es fuerte.
+
+Quiero construir algo contigo, algo bonito, algo real, algo que crezca con el tiempo.
+
+Quiero compartir momentos, risas, conversaciones, silencios… todo contigo.
+
+Porque me encantas, me importas y me haces sentir cosas que nunca había sentido antes.
+
+Con todo lo que soy ❤️
+`;
+
+// Máquina de escribir
+let i = 0;
+function escribirTexto() {
+  const speed = 20;
+  function escribir() {
+    if (i < textoCompleto.length) {
+      document.getElementById("texto").innerHTML += textoCompleto.charAt(i);
+      i++;
+      setTimeout(escribir, speed);
+    }
+  }
+  escribir();
+}
+
+// Corazones flotantes
+for (let i = 0; i < 50; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
